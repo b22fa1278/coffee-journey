@@ -1,0 +1,191 @@
+/* =================================================================
+   Энгийн, цэвэрхэн загвар. Shop.mn дасгал дээр сурсан CSS-ийн
+   9 алхмаа энд ашигласан (тайлбарт алхмын дугаарыг бичсэн).
+   Mobile-first: эхлээд утсанд 1 багана, 768px-ээс дээш 2+ багана.
+   ================================================================= */
+
+/* 2-р алхам · Өнгө: бүх өнгөө нэг газар хувьсагчаар тодорхойлно */
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #3a3545;
+  --muted: #77718a;
+  --head: #1f1b2b;
+  --line: #ece6dd;
+  --accent: #8b5cf6;
+  --coffee: #9a5b2f;
+  --red: #dc2626;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* 2-р алхам · body-ийн дэвсгэр ба текстийн өнгө
+   3-р алхам · Үсгийн загвар: font-family, font-size, line-height */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+h1, h2, h3, h4 { font-family: Montserrat, Inter, sans-serif; color: var(--head); line-height: 1.2; margin: 0; }
+a { color: var(--accent); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* 7-р алхам · Header-ийг Flexbox-оор зэрэгцүүлнэ */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-family: Montserrat, sans-serif; font-weight: 800; font-size: 18px; color: var(--head); text-decoration: none; }
+.brand span { color: var(--accent); }
+.site-header nav { display: flex; gap: 4px; width: 100%; overflow-x: auto; scrollbar-width: none; }
+.site-header nav a { flex: 0 0 auto; padding: 6px 9px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; }
+.site-header nav a:hover { color: var(--head); background: #f3f0fa; }
+.site-header nav .nav-cta { color: #fff; background: var(--coffee); }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* 5-р алхам · Товч: өнгө, хэмжээ, хэлбэр, курсор */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1.5px solid transparent;
+  font: 700 15px Inter, sans-serif; text-decoration: none; cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #7c4ee4; }
+.btn-ghost { border-color: var(--line); color: var(--head); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn-block { width: 100%; margin-top: 18px; }
+
+/* 01 Нүүр */
+.hero { display: grid; gap: 24px; align-items: center; padding: 48px 0 24px; text-align: center; }
+.eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.hero h1 { font-size: clamp(34px, 8vw, 54px); font-weight: 800; }
+.lead { font-size: 18px; max-width: 560px; margin: 14px auto 24px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.hero-art { display: grid; place-items: center; }
+.hero-img { width: min(220px, 50vw); height: auto; }
+
+/* Хэсгүүд */
+.section { padding: 48px 0; border-top: 1px solid var(--line); }
+.section h2 { font-size: clamp(24px, 5vw, 30px); font-weight: 800; margin-bottom: 20px; }
+.section-lead { color: var(--muted); margin: -12px 0 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+
+/* 02 Аялал
+   6-р алхам · Жагсаалтыг CSS Grid-ээр байрлуулна
+   4-р алхам · Карт: дэвсгэр, дотор зай, булангийн радиус */
+.journey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.stop {
+  --c: var(--accent); /* script.js карт бүрт өөр өнгө өгнө */
+  min-width: 0; position: relative;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c);
+  border-radius: var(--radius); padding: 20px 20px 18px 70px;
+}
+.stop-badge {
+  position: absolute; left: 18px; top: 20px; width: 36px; height: 36px; border-radius: 10px;
+  display: grid; place-items: center; font: 800 15px Montserrat, sans-serif;
+  color: #fff; background: var(--c);
+}
+.stop h3 { font-size: 18px; }
+.stop p { margin: 6px 0 14px; }
+.stop pre { margin: 0; padding: 12px 14px; border-radius: 10px; overflow-x: auto; white-space: pre; background: #f6f4fb; color: #2e2742; border: 1px solid var(--line); }
+.stop-top { border: 2px solid var(--c); border-top-width: 4px; }
+.stop-flag { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: var(--c); }
+
+/* 03 Алдаа */
+.bug-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.bug-head h3 { font-size: 20px; margin-top: 10px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag-red { background: #fee2e2; color: var(--red); }
+.bug-grid { display: grid; gap: 12px; margin: 18px 0; }
+.bug-grid div { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+.bug-grid dt { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.bug-grid dd { margin: 4px 0 0; }
+.bug-card h4 { font-size: 16px; margin: 6px 0 10px; }
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.steps li::marker { color: var(--accent); font-weight: 800; }
+.steps code, .bug-grid code { color: var(--red); background: #fef2f2; padding: 1px 6px; border-radius: 6px; }
+.lesson { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: #f3f0fa; color: var(--head); font-weight: 600; }
+
+/* 04 Дараагийн алхам */
+.next { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.next li { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.next .num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font: 800 15px Montserrat, sans-serif; }
+.next h3 { font-size: 17px; }
+.next p { margin: 4px 0 0; }
+
+/* 05 Кофе */
+.coffee-grid { display: grid; gap: 20px; align-items: start; }
+.sizes { border: 0; margin: 0 0 14px; padding: 0; }
+.sizes legend { font-weight: 700; margin-bottom: 8px; }
+.size-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.size {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; padding: 8px 4px;
+  border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--head);
+  font: 700 15px Inter, sans-serif; cursor: pointer;
+}
+.size small { font-weight: 500; font-size: 12px; color: var(--muted); }
+.size:hover { border-color: var(--coffee); }
+/* Сонгосон товч тодорно */
+.size[aria-pressed='true'] { border-color: var(--coffee); background: #fbf1e8; box-shadow: 0 0 0 2px var(--coffee); }
+.size[aria-pressed='true'] small { color: var(--coffee); font-weight: 700; }
+
+#coffee-form label { display: block; margin: 12px 0 6px; font-size: 14px; font-weight: 700; }
+.optional { font-weight: 400; color: var(--muted); }
+#coffee-form input, #coffee-form textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--head); font: 15px Inter, sans-serif; resize: vertical;
+}
+#coffee-form input:focus, #coffee-form textarea:focus { outline: none; border-color: var(--coffee); }
+#coffee-form input[aria-invalid='true'] { border-color: var(--red); }
+.field-error { margin: 6px 0 0; color: var(--red); font-size: 14px; }
+#donate-btn { background: var(--coffee); }
+#donate-btn:hover { background: #84491f; }
+.thanks:not(:empty) { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: #ecfdf5; color: #065f46; font-weight: 600; }
+
+.board-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.board-head h3 { font-size: 18px; }
+.total { margin: 0; font-weight: 800; color: var(--coffee); }
+.supporters { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: 420px; overflow-y: auto; }
+.supporters li { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+.supporter-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.supporter-top strong { color: var(--head); overflow-wrap: anywhere; }
+.pill { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--coffee); }
+.supporters p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.supporters time { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.empty { color: var(--muted); margin: 0; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* 8-р алхам · Responsive: 768px-ээс дээш 2+ багана
+   (9-р алхам · viewport мета таг index.html-ийн <head>-д бий) */
+@media (min-width: 768px) {
+  .site-header nav { width: auto; margin-left: auto; }
+  .site-header nav a { padding: 6px 12px; font-size: 14px; }
+  .hero { grid-template-columns: 1.4fr 1fr; text-align: left; padding: 72px 0 40px; }
+  .lead { margin-left: 0; }
+  .hero-actions { justify-content: flex-start; }
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bug-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .next { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .next li { flex-direction: column; }
+  .coffee-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.thanks.is-error:not(:empty) { background: #fef2f2; color: var(--red); }
+#donate-btn:disabled { opacity: 0.6; cursor: progress; }

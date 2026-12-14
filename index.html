@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цэвэлмаагийн интернэт програмчлалын аялал</title>
+  <meta name="description" content="SWE334 Интернэт програмчлал хичээлээс сурсан зүйлс ба кофе хандив">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">Цэвэлмаа<span>.dev</span></a>
+    <nav aria-label="Хуудасны цэс">
+      <a href="#journey">Аялал</a>
+      <a href="#bug">Алдаа</a>
+      <a href="#next">Дараагийн алхам</a>
+      <a href="#coffee" class="nav-cta">☕ Кофе</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 01 Нүүр хэсэг -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow">SWE334 · Интернэт програмчлал · СЭЗИС</p>
+        <h1 id="hero-title">Сайн уу, би Цэвэлмаа</h1>
+        <p class="lead">Энэ хичээл надад «вэб хэрхэн ажилладгийг ойлгоод, санаагаа өөрөө бодит апп болгож чадна» гэсэн итгэлийг өгсөн.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#journey">Аяллыг харах</a>
+          <a class="btn btn-ghost" href="#coffee">Кофе авч өгөх ☕</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-img" src="coffee.svg" alt="Уур нь савсан, код бичсэн өнгөлөг кофены аяга" width="260" height="286">
+      </div>
+    </section>
+
+    <!-- 02 Миний аялал (картууд script.js доторх массиваас үүснэ) -->
+    <section id="journey" class="section" aria-labelledby="journey-title">
+      <h2 id="journey-title">Миний аялал</h2>
+      <p class="section-lead">14 шатнаас надад хамгийн их зүйл өгсөн 6 нь.</p>
+      <ol class="journey" id="journey-list"></ol>
+    </section>
+
+    <!-- 03 Хамгийн их гацсан алдаа -->
+    <section id="bug" class="section" aria-labelledby="bug-title">
+      <h2 id="bug-title">Хамгийн их гацсан алдаа</h2>
+      <div class="bug-card">
+        <div class="bug-head">
+          <span class="tag tag-red">React · Frontend давхарга</span>
+          <h3>«Устгах уу?» товч огт гарч ирэхгүй байсан</h3>
+        </div>
+        <dl class="bug-grid">
+          <div><dt>Шинж тэмдэг</dt><dd>Бараа устгах товч дээр дарахад юу ч болохгүй, тест «confirm-2 never appeared» гэж унасан.</dd></div>
+          <div><dt>Аль давхаргад</dt><dd>Сервер, өгөгдлийн сан биш — хөтөч дээрх React компонент дотор.</dd></div>
+          <div><dt>Шалтгаан</dt><dd><code>setConfirmId</code> гэхийн оронд <code>setConfirmID</code> гэж ганц том үсэг буруу бичсэн байсан.</dd></div>
+        </dl>
+        <h4>Яаж олж зассан бэ — 4 алхам</h4>
+        <ol class="steps">
+          <li><b>Алдааг давтах:</b> товч дарахад юу болж байгааг дахин дахин туршсан.</li>
+          <li><b>Console-ийг харах:</b> <code>setConfirmID is not defined</code> гэсэн улаан мөр гарсан.</li>
+          <li><b>Давхаргыг тодорхойлох:</b> Network табд хүсэлт огт яваагүй тул асуудал frontend-д гэж ойлгосон.</li>
+          <li><b>Засаад шалгах:</b> нэрийг <code>setConfirmId</code> болгоод тестийг дахин ажиллуулахад бүгд давсан.</li>
+        </ol>
+        <p class="lesson">Сургамж: JavaScript том, жижиг үсгийг ялгадаг. Эхлээд Console-оо нээх ёстой.</p>
+      </div>
+    </section>
+
+    <!-- 04 Дараагийн алхам -->
+    <section id="next" class="section" aria-labelledby="next-title">
+      <h2 id="next-title">Дараагийн алхам</h2>
+      <ul class="next">
+        <li><span class="num">1</span><div><h3>Docker-оо гүнзгийрүүлэх</h3><p>Апп болон өгөгдлийн сангаа docker-compose-оор хамт ажиллуулж, хаана ч адилхан асдаг болгоно.</p></div></li>
+        <li><span class="num">2</span><div><h3>CI-г дадал болгох</h3><p>Шинэ төсөл бүрдээ GitHub Actions тавьж, тест ногоон болоогүй бол merge хийхгүй.</p></div></li>
+        <li><span class="num">3</span><div><h3>React-ийг TypeScript-тэй хослуулах</h3><p>Компонентын props, state-д төрөл өгч, алдааг хөтөч дээр гарахаас өмнө барьж авна.</p></div></li>
+      </ul>
+    </section>
+
+    <!-- 05 Надад кофе аваад өгөөч -->
+    <section id="coffee" class="section coffee" aria-labelledby="coffee-title">
+      <h2 id="coffee-title">Надад кофе аваад өгөөч ☕</h2>
+      <p class="section-lead">Энэ хуудас танд таалагдсан бол кофе авч өгөөд, сэтгэгдлээ үлдээгээрэй.</p>
+
+      <div class="coffee-grid">
+        <form id="coffee-form" class="card" novalidate>
+          <fieldset class="sizes">
+            <legend>Кофены тоо</legend>
+            <div class="size-buttons" id="size-buttons">
+              <button type="button" class="size" data-cups="1" aria-pressed="true">☕ 1<small>5,000₮</small></button>
+              <button type="button" class="size" data-cups="2" aria-pressed="false">☕☕ 2<small>10,000₮</small></button>
+              <button type="button" class="size" data-cups="4" aria-pressed="false">☕☕☕☕ 4<small>20,000₮</small></button>
+            </div>
+          </fieldset>
+
+          <label for="donor-name">Нэр</label>
+          <input id="donor-name" name="name" type="text" maxlength="40" autocomplete="name" required aria-describedby="name-error">
+          <p id="name-error" class="field-error" role="alert" hidden>Нэрээ бичнэ үү.</p>
+
+          <label for="donor-message">Мессеж <span class="optional">(заавал биш)</span></label>
+          <textarea id="donor-message" name="message" rows="3" maxlength="200"></textarea>
+
+          <button type="submit" class="btn btn-primary btn-block" id="donate-btn">Хандивлах · 5,000₮</button>
+          <p id="thanks" class="thanks" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="card board">
+          <div class="board-head">
+            <h3>Дэмжигчдийн самбар</h3>
+            <p class="total" id="total" aria-live="polite">☕ 0 кофе · 0₮</p>
+          </div>
+          <ul id="supporters" class="supporters"></ul>
+          <p id="board-empty" class="empty">Одоогоор дэмжигч алга — та анхных нь болоорой!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Цэвэлмаа · SWE334 семинар · HTML, CSS, JavaScript-ээр хийв</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
